@@ -4,7 +4,7 @@ import axios from 'axios'
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 
                      (typeof window !== 'undefined' ? 
                        (window.location.hostname.includes('.e2b.dev') ? 
-                         'https://8000-idkhdug2ubsxh6uluk208-6532622b.e2b.dev' : '') : 
+                         'https://8000-iqlf46n8u7cb20rncfecy-6532622b.e2b.dev' : '') : 
                        'http://localhost:8000')
 
 // Create axios instance

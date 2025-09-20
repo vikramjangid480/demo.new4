@@ -38,6 +38,10 @@ const nextConfig = {
         destination: 'http://localhost:8000/api/blogs/:id',
       },
       {
+        source: '/blogdetails/:id',
+        destination: '/blogdetails/:id',
+      },
+      {
         source: '/api/categories',
         destination: 'http://localhost:8000/api/categories',
       },

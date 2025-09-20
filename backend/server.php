@@ -20,17 +20,24 @@ if ($requestMethod === 'OPTIONS') {
 }
 
 // Route handling
-switch ($uri) {
-    case '/api/blogs':
-    case (preg_match('/\/api\/blogs\/(\d+)/', $uri) ? true : false):
-    case (preg_match('/\/api\/blogs\/slug\/([^\/]+)/', $uri) ? true : false):
-        // Use test version when database is not available
-        if (file_exists('getBlogs_test.php')) {
-            require_once 'getBlogs_test.php';
-        } else {
-            require_once 'getBlogs.php';
-        }
-        break;
+if ($uri === '/api/blogs' || 
+    preg_match('/\/api\/blogs\/(\d+)/', $uri) || 
+    preg_match('/\/api\/blogs\/slug\/([^\/]+)/', $uri)) {
+    // Parse the request to set proper parameters
+    if (preg_match('/\/api\/blogs\/(\d+)/', $uri, $matches)) {
+        $_GET['id'] = $matches[1];
+    } elseif (preg_match('/\/api\/blogs\/slug\/([^\/]+)/', $uri, $matches)) {
+        $_GET['slug'] = urldecode($matches[1]);
+    }
+    
+    // Use test version when database is not available
+    if (file_exists('getBlogs_test.php')) {
+        require_once 'getBlogs_test.php';
+    } else {
+        require_once 'getBlogs.php';
+    }
+} else {
+    switch ($uri) {
     
     case '/api/categories':
         // Use test version when database is not available
@@ -96,5 +103,6 @@ switch ($uri) {
         header('Content-Type: application/json');
         echo json_encode(['error' => 'Route not found: ' . $uri]);
         break;
+    }
 }
 ?>
